@@ -1,0 +1,59 @@
+Django
+- framework 
+- é uma ferramenta focada no desenvolvimento do projeto, ao invés de detalhes de configurações
+- facilita a criação de aplicações web mais rapidamente e com menos código
+- foi projetado com princípio orientado para o conteúdo (content-driven)
+- foco no desenvolvimento como sites de notícias, blogs e fóruns
+- provê uma estrutura para uso de banco de dados
+- facilidade nas construções de operações CRUD
+- sintaxe simples
+- ORM nativa
+- possui uma interface de administrador
+- voltado para segurança
+- arquitetura MVT, model, view(controller), template(representação das paginas html) - (MVC)
+- comunidade ativa
+- estrutura completa
+
+PREPARANDO AMBIENTE
+1- pip install virtualenv -> para utilizar o ambiente virtualizado virtualenv
+2- virtualenv venv -> isolar todas as dependências do projeto
+3- venv/Scripts/Activate -> ativar ambiente virtual venv
+obs: deactivate -> para sair do venv
+4- pip install Django -> instalar Django
+5- pip freeze -> mostra todas as dependências instaladas
+6- pip freeze > requirements.txt -> vai criar um arquivo com as dependências. É uma boa prática sempre que usar o pip install 'algumacoisa', rodar este comando para deixar atualizado
+7- django-admin startproject setup . -> para carregar o Django na aplicação
+8- python .\manage.py runserver -> sobe o servidor
+obs: ctrl + c -> encerra o servidor
+obs: caso queira alterar o idioma principal da aplicação e o horário da localização:
+    pasta setup >> arquivo settings.py
+    alteração:
+        LANGUAGE_CODE = 'en-us' -> 'pt-br'
+        TIME_ZONE = 'UTC' -> 'America/Sao_Paulo
+    depois é só rodar novamente (python .\manage.py runserver) e ver se funcionou
+
+VERSIONAMENTO COM GIT E GITHUB
+- todo projeto Django tem uma chave secreta que fica na settings.py e não se deve usar esta chave em produção, nem colocar para outras pessoas verem. Para não enviar, crie variáveis de ambiente.
+1- pip install python-dotenv
+2- pip freeze > requirements.txt
+3- criar na raiz um arquivo chamado de .env para criar as variáveis. Este arquivo não será enviado para o github
+4- copiar a chave secreta e colar neste novo arquivo sem as aspas ''. 
+5- em settings.py colocar:
+    from pathlib import Path, os
+    from dotenv import load_dotenv
+
+    load_dotenv()
+
+6- em settings.py tirar a chave e colocar:
+    SECRET_KEY = str(os.getenv('SECRET_KEY'))
+7- ir no github e criar um novo repositório
+8- criar na raiz um arquivo .gitignore
+9- ir no site gitignore.io, colocar a Django e copiar e colar no arquivo
+10- comando do git:
+    git init
+    git add .
+    git commit -m "first commit"
+    git branch -M main
+    git remote add origin git@github.com:phelipecartaxo/alura_space.git
+    git push -u origin main
+
